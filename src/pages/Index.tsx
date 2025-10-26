@@ -2,13 +2,24 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { WalletButton } from '@/components/WalletButton';
 import { Button } from '@/components/ui/button';
+import { useWallet } from '@/hooks/useWallet';
+import { toast } from '@/hooks/use-toast';
 import logo from '@/assets/foundra-logo.png';
 import heroBg from '@/assets/hero-bg.png';
 
 const Index = () => {
   const navigate = useNavigate();
+  const { account } = useWallet();
 
   const handleEnterApp = () => {
+    if (!account) {
+      toast({
+        title: "Wallet Not Connected",
+        description: "Please connect your wallet to enter the app",
+        variant: "destructive",
+      });
+      return;
+    }
     navigate('/app');
   };
 
@@ -50,7 +61,7 @@ const Index = () => {
             {/* Hero Section */}
             <div className="text-center space-y-6 max-w-4xl">
               <h2 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-primary via-primary-glow to-accent bg-clip-text text-transparent leading-tight">
-                Decentralized Liquidity Protocol
+                Project Funding Platform
               </h2>
               <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
                 Provide liquidity, earn project tokens through secure vesting, and participate in the future of decentralized finance
@@ -59,11 +70,11 @@ const Index = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
                 <Button 
                   onClick={handleEnterApp}
-                  size="lg"
-                  className="relative gap-3 text-lg px-12 py-7 h-auto font-semibold overflow-hidden group shadow-[0_0_30px_rgba(139,92,246,0.3)] hover:shadow-[0_0_50px_rgba(139,92,246,0.5)] transition-all duration-300"
+                  size="sm"
+                  className="relative gap-2 text-sm px-6 py-2 h-auto font-semibold overflow-hidden group shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all duration-300"
                 >
                   <span className="relative z-10">Enter the App</span>
-                  <ArrowRight className="h-5 w-5 relative z-10 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="h-4 w-4 relative z-10 group-hover:translate-x-1 transition-transform" />
                   <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] animate-[shimmer_3s_linear_infinite] opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Button>
               </div>

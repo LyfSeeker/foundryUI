@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowUpCircle, ArrowDownCircle, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,16 +8,61 @@ import { useWallet } from '@/hooks/useWallet';
 import { toast } from '@/hooks/use-toast';
 import { parseEther } from 'ethers';
 
+const MINIMUM_USD = 50;
+
 export const FundingCard = () => {
   const { account, provider } = useWallet();
   const [amount, setAmount] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [ethPrice, setEthPrice] = useState<number | null>(null);
+  const [isPriceFetching, setIsPriceFetching] = useState(true);
+
+  // Fetch ETH price from CoinGecko API
+  useEffect(() => {
+    const fetchEthPrice = async () => {
+      try {
+        const response = await fetch(
+          'https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd'
+        );
+        const data = await response.json();
+        setEthPrice(data.ethereum.usd);
+      } catch (error) {
+        console.error('Error fetching ETH price:', error);
+        toast({
+          title: "Price Fetch Failed",
+          description: "Could not fetch current ETH price. Please try again later.",
+          variant: "destructive",
+        });
+      } finally {
+        setIsPriceFetching(false);
+      }
+    };
+
+    fetchEthPrice();
+    // Refresh price every 30 seconds
+    const interval = setInterval(fetchEthPrice, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Calculate USD value of entered amount
+  const usdValue = amount && ethPrice ? parseFloat(amount) * ethPrice : 0;
+  const minimumEth = ethPrice ? MINIMUM_USD / ethPrice : 0;
 
   const handleFund = async () => {
     if (!amount || parseFloat(amount) <= 0) {
       toast({
         title: "Invalid Amount",
         description: "Please enter a valid amount greater than 0",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Check minimum USD value
+    if (ethPrice && usdValue < MINIMUM_USD) {
+      toast({
+        title: "Amount Too Low",
+        description: `Minimum funding amount is $${MINIMUM_USD} USD (approximately ${minimumEth.toFixed(4)} ETH at current price)`,
         variant: "destructive",
       });
       return;
@@ -134,6 +179,10 @@ export const FundingCard = () => {
             disabled={isDisabled}
             className="text-lg font-medium"
           />
+          {/* Minimum requirement note */}
+          <p className="text-xs text-muted-foreground">
+            Minimum: ${MINIMUM_USD} USD worth of ETH
+          </p>
         </div>
 
         <div className="grid grid-cols-2 gap-4">

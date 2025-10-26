@@ -45,7 +45,7 @@ const AppPage = () => {
             {/* Hero Section */}
             <div className="text-center space-y-4 mb-8">
               <h2 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary via-primary-glow to-accent bg-clip-text text-transparent">
-                Liquidity Pool
+                Fund Projects
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
                 Deposit your tokens to provide liquidity and receive project tokens through vesting
