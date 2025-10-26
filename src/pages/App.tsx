@@ -1,20 +1,11 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { WalletButton } from '@/components/WalletButton';
 import { FundingCard } from '@/components/FundingCard';
-import { useWallet } from '@/hooks/useWallet';
 import logo from '@/assets/foundra-logo.png';
 import heroBg from '@/assets/hero-bg.png';
+import { useNavigate } from 'react-router-dom';
 
 const AppPage = () => {
-  const { account } = useWallet();
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!account) {
-      navigate('/');
-    }
-  }, [account, navigate]);
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
@@ -40,8 +31,8 @@ const AppPage = () => {
           <nav className="flex items-center justify-between">
             <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate('/')}>
               <img src={logo} alt="Foundra" className="h-12 w-12" />
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-primary via-primary-glow to-accent bg-clip-text text-transparent">
-                Foundra
+              <h1 className="text-2xl font-orbitron font-bold bg-gradient-to-r from-primary via-primary-glow to-accent bg-clip-text text-transparent tracking-wider">
+                FOUNDRA
               </h1>
             </div>
             <WalletButton />

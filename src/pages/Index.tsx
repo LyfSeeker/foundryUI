@@ -2,18 +2,14 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { WalletButton } from '@/components/WalletButton';
 import { Button } from '@/components/ui/button';
-import { useWallet } from '@/hooks/useWallet';
 import logo from '@/assets/foundra-logo.png';
 import heroBg from '@/assets/hero-bg.png';
 
 const Index = () => {
   const navigate = useNavigate();
-  const { account } = useWallet();
 
   const handleEnterApp = () => {
-    if (account) {
-      navigate('/app');
-    }
+    navigate('/app');
   };
 
   return (
@@ -40,8 +36,8 @@ const Index = () => {
           <nav className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img src={logo} alt="Foundra" className="h-12 w-12" />
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-primary via-primary-glow to-accent bg-clip-text text-transparent">
-                Foundra
+              <h1 className="text-2xl font-orbitron font-bold bg-gradient-to-r from-primary via-primary-glow to-accent bg-clip-text text-transparent tracking-wider">
+                FOUNDRA
               </h1>
             </div>
             <WalletButton />
@@ -60,23 +56,21 @@ const Index = () => {
                 Provide liquidity, earn project tokens through secure vesting, and participate in the future of decentralized finance
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
                 <Button 
-                  onClick={handleEnterApp} 
-                  disabled={!account}
+                  onClick={handleEnterApp}
                   size="lg"
-                  className="gap-2 text-lg px-8 py-6 h-auto"
+                  className="relative gap-3 text-lg px-12 py-7 h-auto font-semibold overflow-hidden group shadow-[0_0_30px_rgba(139,92,246,0.3)] hover:shadow-[0_0_50px_rgba(139,92,246,0.5)] transition-all duration-300"
                 >
-                  {account ? 'Enter DApp' : 'Connect Wallet First'}
-                  {account && <ArrowRight className="h-5 w-5" />}
+                  <span className="relative z-10">Enter the App</span>
+                  <ArrowRight className="h-5 w-5 relative z-10 group-hover:translate-x-1 transition-transform" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] animate-[shimmer_3s_linear_infinite] opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Button>
               </div>
 
-              {!account && (
-                <p className="text-sm text-muted-foreground">
-                  Connect your wallet to access the platform
-                </p>
-              )}
+              <p className="text-sm text-muted-foreground/80">
+                Connect your wallet inside to start providing liquidity
+              </p>
             </div>
 
             {/* How It Works */}
