@@ -1,9 +1,21 @@
+import { useNavigate } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { WalletButton } from '@/components/WalletButton';
-import { FundingCard } from '@/components/FundingCard';
+import { Button } from '@/components/ui/button';
+import { useWallet } from '@/hooks/useWallet';
 import logo from '@/assets/foundra-logo.png';
 import heroBg from '@/assets/hero-bg.png';
 
 const Index = () => {
+  const navigate = useNavigate();
+  const { account } = useWallet();
+
+  const handleEnterApp = () => {
+    if (account) {
+      navigate('/app');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       {/* Background with overlay */}
@@ -38,19 +50,88 @@ const Index = () => {
 
         {/* Main Content */}
         <main className="container mx-auto px-4 py-12 md:py-20">
-          <div className="flex flex-col items-center justify-center space-y-8">
+          <div className="flex flex-col items-center justify-center space-y-12">
             {/* Hero Section */}
-            <div className="text-center space-y-4 mb-8">
-              <h2 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary via-primary-glow to-accent bg-clip-text text-transparent">
-                Decentralized Funding
+            <div className="text-center space-y-6 max-w-4xl">
+              <h2 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-primary via-primary-glow to-accent bg-clip-text text-transparent leading-tight">
+                Decentralized Liquidity Protocol
               </h2>
-              <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-                Seamlessly manage your crypto funds on Ethereum Sepolia testnet
+              <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
+                Provide liquidity, earn project tokens through secure vesting, and participate in the future of decentralized finance
               </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
+                <Button 
+                  onClick={handleEnterApp} 
+                  disabled={!account}
+                  size="lg"
+                  className="gap-2 text-lg px-8 py-6 h-auto"
+                >
+                  {account ? 'Enter DApp' : 'Connect Wallet First'}
+                  {account && <ArrowRight className="h-5 w-5" />}
+                </Button>
+              </div>
+
+              {!account && (
+                <p className="text-sm text-muted-foreground">
+                  Connect your wallet to access the platform
+                </p>
+              )}
             </div>
 
-            {/* Funding Card */}
-            <FundingCard />
+            {/* How It Works */}
+            <div className="w-full max-w-5xl mt-16">
+              <h3 className="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                How It Works
+              </h3>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="relative p-8 rounded-lg border border-border/50 bg-card/30 backdrop-blur-sm">
+                  <div className="absolute -top-4 left-8 w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold">
+                    1
+                  </div>
+                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-6 mx-auto">
+                    <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </div>
+                  <h4 className="text-xl font-semibold mb-3 text-center">Deposit Funds</h4>
+                  <p className="text-sm text-muted-foreground text-center">
+                    Connect your wallet and deposit ETH to provide liquidity to the protocol
+                  </p>
+                </div>
+
+                <div className="relative p-8 rounded-lg border border-border/50 bg-card/30 backdrop-blur-sm">
+                  <div className="absolute -top-4 left-8 w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold">
+                    2
+                  </div>
+                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-6 mx-auto">
+                    <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <h4 className="text-xl font-semibold mb-3 text-center">Vesting Period</h4>
+                  <p className="text-sm text-muted-foreground text-center">
+                    Your funds are locked securely for a specified period while earning rewards
+                  </p>
+                </div>
+
+                <div className="relative p-8 rounded-lg border border-border/50 bg-card/30 backdrop-blur-sm">
+                  <div className="absolute -top-4 left-8 w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold">
+                    3
+                  </div>
+                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-6 mx-auto">
+                    <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <h4 className="text-xl font-semibold mb-3 text-center">Receive Tokens</h4>
+                  <p className="text-sm text-muted-foreground text-center">
+                    Get project tokens as rewards and withdraw your funds after vesting
+                  </p>
+                </div>
+              </div>
+            </div>
 
             {/* Features */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 max-w-4xl w-full">
@@ -62,7 +143,7 @@ const Index = () => {
                 </div>
                 <h3 className="text-lg font-semibold mb-2">Secure</h3>
                 <p className="text-sm text-muted-foreground">
-                  Your funds are protected by Ethereum's robust security
+                  Smart contracts ensure both parties' funds remain safe throughout the vesting period
                 </p>
               </div>
 
@@ -72,9 +153,9 @@ const Index = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
                 </div>
-                <h3 className="text-lg font-semibold mb-2">Fast</h3>
+                <h3 className="text-lg font-semibold mb-2">Transparent</h3>
                 <p className="text-sm text-muted-foreground">
-                  Quick transactions with minimal confirmation times
+                  All transactions are visible on-chain with complete transparency
                 </p>
               </div>
 
@@ -86,7 +167,7 @@ const Index = () => {
                 </div>
                 <h3 className="text-lg font-semibold mb-2">Decentralized</h3>
                 <p className="text-sm text-muted-foreground">
-                  No central authority controls your funds
+                  No intermediaries or central authority controlling your assets
                 </p>
               </div>
             </div>
